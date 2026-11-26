@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070B24">
+<title>KUMPULAN LINK</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: #070B24;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    color: #FFFFFF;
+    font-family: "Avenir Next", "Century Gothic", Roboto, "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 40px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  /* Latar: langit malam dengan matahari retro dan lantai garis neon */
+  .latar {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(#070B24 0%, #1B1250 60%, #4A1563 100%);
+  }
+
+  .latar::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    width: min(80vw, 380px);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(#FFD34E, #FF3D9A 65%);
+    opacity: 0.35;
+  }
+
+  .latar::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 30%;
+    background-color: #0B0A2A;
+    background-image:
+      linear-gradient(#27E7FF 2px, transparent 2px),
+      linear-gradient(90deg, #27E7FF 2px, transparent 2px);
+    background-size: 48px 32px;
+    background-position: center top;
+    transform: perspective(240px) rotateX(48deg);
+    transform-origin: bottom;
+    opacity: 0.45;
+  }
+
+  main {
+    width: 100%;
+    max-width: 520px;
+    margin: auto 0;
+  }
+
+  /* Panel jam digital, hari, dan tanggal */
+  .waktu {
+    text-align: center;
+    background: #000000;
+    border: 3px solid #FFF27A;
+    border-radius: 8px;
+    box-shadow: 0 0 16px #FFF27A, 8px 8px 0 #FF3D9A;
+    padding: 14px 6px 16px;
+    margin: 0 8px 28px 0;
+  }
+
+  .jam {
+    color: #5CFF8A;
+    font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(2.6rem, 15vw, 4.8rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(92, 255, 138, 0.6);
+  }
+
+  .jam small {
+    font-size: 0.35em;
+    margin-left: 6px;
+  }
+
+  .hari {
+    color: #FFF27A;
+    font-size: clamp(1.7rem, 8vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-top: 4px;
+  }
+
+  .tanggal {
+    color: #FFFFFF;
+    font-size: clamp(1.4rem, 6.5vw, 2rem);
+    font-weight: bold;
+    margin-top: 2px;
+  }
+
+  header {
+    text-align: center;
+    background: #0A1030;
+    border: 3px solid #27E7FF;
+    border-radius: 8px;
+    box-shadow: 0 0 16px #27E7FF, 8px 8px 0 #FF3D9A;
+    padding: 18px 10px;
+    margin: 0 8px 36px 0;
+  }
+
+  h1 {
+    font-size: clamp(1.7rem, 8vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #B01E73;
+    overflow-wrap: anywhere;
+  }
+
+  header p {
+    color: #FFF27A;
+    font-size: clamp(1.15rem, 5vw, 1.35rem);
+    font-weight: bold;
+    margin-top: 8px;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .tombol {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 88px;
+    margin-right: 8px;
+    padding: 14px 18px;
+    border: 4px solid #FFFFFF;
+    border-radius: 8px 28px 8px 28px;
+    box-shadow: 0 0 16px #27E7FF, 8px 8px 0 #FF3D9A;
+    color: #050A1C;
+    text-decoration: none;
+    font-size: clamp(1.5rem, 7.5vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.25;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .tombol span {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tanda panah: menunjukkan bahwa kotak bisa ditekan */
+  .tombol::after {
+    content: "";
+    flex: none;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 20px solid #050A1C;
+  }
+
+  .tombol:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 26px #27E7FF, 3px 3px 0 #FF3D9A;
+  }
+
+  .tombol:focus-visible {
+    outline: 5px dashed #FFF27A;
+    outline-offset: 6px;
+  }
+
+  /* Tombol utama berbentuk dropdown */
+  summary.tombol { cursor: pointer; list-style: none; user-select: none; }
+  summary.tombol::-webkit-details-marker { display: none; }
+  .grup { scroll-margin-top: 16px; }
+
+  summary small {
+    display: block;
+    font-size: max(1.05rem, 0.6em);
+    font-weight: bold;
+    letter-spacing: 0;
+  }
+
+  /* Kotak panah: bawah saat tertutup, atas saat terbuka */
+  .grup > summary.tombol::after {
+    content: "\25BC";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 56px;
+    border: 0;
+    border-radius: 6px;
+    background: #050A1C;
+    color: #FFFFFF;
+    font-size: 24px;
+  }
+  .grup[open] > summary.tombol::after { content: "\25B2"; }
+
+  /* Daftar pilihan dropdown */
+  .daftar-sub {
+    margin: 10px 8px 0 0;
+    border: 4px solid #27E7FF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 16px #27E7FF, 8px 8px 0 #FF3D9A;
+  }
+
+  .daftar-sub .tombol.sub {
+    justify-content: center;
+    min-height: 76px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .daftar-sub .tombol.sub + .sub { border-top: 3px solid #27E7FF; }
+  .daftar-sub .tombol.sub::after { display: none; }
+  .daftar-sub .tombol.sub:active { transform: none; filter: brightness(0.85); }
+  .daftar-sub .tombol.sub:focus-visible { outline-offset: -9px; }
+
+  .tombol.hitam { background: #000000; color: #FFFFFF; }
+  .tombol.putih { background: #FFFFFF; color: #000000; }
+
+  /* HP berlayar sempit: ruang tepi dikecilkan agar kata tidak terpotong */
+  @media (max-width: 340px) {
+    .tombol { padding: 14px 10px; gap: 6px; font-size: 1.35rem; letter-spacing: 0; }
+    .tombol::after { border-top-width: 11px; border-bottom-width: 11px; border-left-width: 15px; }
+  }
+
+  /* HP dipegang mendatar: tombol sedikit lebih ringkas */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .tombol { min-height: 72px; }
+    header { margin-bottom: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="latar" aria-hidden="true"></div>
+<main>
+  <section class="waktu" aria-label="Jam, hari, dan tanggal">
+    <div class="jam"><span id="jam">--:--:--</span><small>WIB</small></div>
+    <div class="hari" id="hari"></div>
+    <div class="tanggal" id="tanggal"></div>
+  </section>
+  <header>
+    <h1>KUMPULAN LINK</h1>
+    <p>Tekan salah satu tombol</p>
+  </header>
+  <nav aria-label="Daftar link">
+    <a class="tombol" style="background-color: #C1E5F5" href="https://ocup3dpenjaringan-coder.github.io/Persyaratan-Pajak-Daerah/"><span>PERSYARATAN PAJAK DAERAH</span></a>
+    <a class="tombol" style="background-color: #84E291" href="https://peraturan-pajak-dki-jkt.netlify.app/"><span>PERATURAN PAJAK</span></a>
+    <a class="tombol" style="background-color: #FFFF00" href="https://pajak-daerah.github.io/kalkulator-pajak-DKI-Jkt/"><span>KALKULATOR PAJAK</span></a>
+    <a class="tombol" style="background-color: #F2CFEE" href="https://pajak-daerah.github.io/Form_Jkt/"><span>FORMULIR PAJAK</span></a>
+    <details class="grup">
+      <summary class="tombol" style="background-color: #FBE3D6"><span>TOMBOL 5<small>Pilih menu</small></span></summary>
+      <div class="daftar-sub">
+        <a class="tombol sub hitam" href="https://ocup3dpenjaringan-coder.github.io/Pembebasan-PBB-2M-atau-650Jt/#1"><span>PEMBEBASAN &lt;2M</span></a>
+        <a class="tombol sub putih" href="https://ocup3dpenjaringan-coder.github.io/Pembebasan-Pensiunan-PNS_Veteran_100--75-/"><span>PEMBEBASAN PENSIUNAN</span></a>
+        <a class="tombol sub hitam" href="https://ocup3dpenjaringan-coder.github.io/Insentif_BPHTB/"><span>INSENTIF BPHTB</span></a>
+        <a class="tombol sub putih" href="https://ocup3dpenjaringan-coder.github.io/Proses-Penagihan-Pajak/"><span>ALUR PENAGIHAN PAJAK</span></a>
+      </div>
+    </details>
+  </nav>
+</main>
+<script>
+  var NAMA_HARI = ["MINGGU", "SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU"];
+  var NAMA_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
+                    "Agustus", "September", "Oktober", "November", "Desember"];
+
+  function duaAngka(n) { return (n < 10 ? "0" : "") + n; }
+
+  function perbaruiWaktu() {
+    // Waktu Jakarta (WIB = UTC+7), mengikuti jam di HP
+    var w = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    document.getElementById("jam").textContent =
+      duaAngka(w.getUTCHours()) + ":" + duaAngka(w.getUTCMinutes()) + ":" + duaAngka(w.getUTCSeconds());
+    document.getElementById("hari").textContent = NAMA_HARI[w.getUTCDay()];
+    document.getElementById("tanggal").textContent =
+      w.getUTCDate() + " " + NAMA_BULAN[w.getUTCMonth()] + " " + w.getUTCFullYear();
+  }
+
+  perbaruiWaktu();
+  setInterval(perbaruiWaktu, 500);
+
+  // Saat dibuka, layar bergeser agar sub tombol langsung terlihat
+  Array.prototype.forEach.call(document.querySelectorAll(".grup"), function (grup) {
+    grup.addEventListener("toggle", function () {
+      if (grup.open) grup.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Daftar menutup setelah pilihan ditekan, atau saat menekan di luar daftar
+    document.addEventListener("click", function (e) {
+      if (!grup.contains(e.target)) grup.open = false;
+    });
+    grup.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setTimeout(function () { grup.open = false; }, 300);
+    });
+  });
+</script>
+</body>
+</html>
